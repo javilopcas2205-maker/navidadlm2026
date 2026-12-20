@@ -155,9 +155,65 @@ button:focus-visible,.btn:focus-within{outline:3px solid #fff;outline-offset:3px
 .lbStatus{font-weight:700;min-height:24px;margin:12px 0}
 .end .frame{max-width:760px;margin:22px auto;transform:rotate(1deg)}.prize{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
 @keyframes pop{from{transform:scale(0)}}
-@media(max-width:820px){.trials{grid-template-columns:minmax(0,1fr)}.trials .trial{flex-direction:row}.trials .trial .art{aspect-ratio:auto;width:38%;min-height:150px}.trials .trial .art svg{width:80%}.tent{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.trials{grid-template-columns:minmax(0,1fr)}.trials .trial{flex-direction:row}.trials .trial .art{aspect-ratio:auto;width:38%;min-height:150px}.trials .trial .art svg{width:80%}.tent{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}}
 @media(max-width:700px){.card{grid-template-columns:minmax(0,1fr)}.msg{text-align:center}.tools{justify-content:center}.game{aspect-ratio:4/3}}
 @media(max-width:480px){.trials .trial{flex-direction:column}.trials .trial .art{width:100%;min-height:0;aspect-ratio:16/9}.trials .trial .art svg{width:40%}.mem{gap:6px}.mc .fr b{font-size:10px}}
+/* ---- móviles y tablets ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(hover:none){.keys{display:none}}
+@media(max-width:600px){
+  main{padding-left:12px;padding-right:12px;padding-bottom:20px}
+  .head{margin-bottom:12px}.head p{font-size:15px;line-height:1.45}
+  .back{min-height:40px;padding:6px 14px;font-size:14px}
+  .sub{font-size:16px}
+  .msg .sign{font-size:19px}
+  .poster p{font-size:17px}
+  .frame{padding:10px}
+  .quiz{padding:18px}.q{font-size:19px}
+  .tent{grid-template-columns:minmax(0,1fr);gap:14px}.scene{aspect-ratio:16/10}
+  /* memory: 4 cartas por fila (4-4-2) y el nombre encima de la foto */
+  .mem{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .mc{width:calc((100% - 24px)/4)}
+  .mc .fr b{position:absolute;left:0;right:0;bottom:0;padding:3px 2px 4px;font-size:10.5px;background:#fbf2dce8}
+  /* carrera: título y texto compactos para que juego y botones quepan sin desplazarse */
+  #t-incienso h2{font-size:24px}
+  #t-incienso .head p{display:none}
+  #t-incienso .head{flex-wrap:nowrap;align-items:center}
+  .game{aspect-ratio:1/1;max-height:calc(100vh - 290px);max-height:calc(100svh - 290px);min-height:220px;width:100%;margin:0 auto}
+  .pad{gap:8px;margin-top:10px;flex-wrap:wrap}
+  .pad>div:first-child,.pad>div:last-child{flex:0 0 auto}
+  .pad div{gap:6px}
+  .pad button{min-width:52px;min-height:54px;padding:8px 10px}
+  .pad .forms{gap:6px}
+  .pad .forms button{padding:6px 12px;min-height:42px;font-size:14px}
+  .pad button.act,.pad button.jump{padding:6px 12px;font-size:15px}
+}
+@media(max-width:360px){
+  h1{font-size:32px}h2{font-size:23px}
+  #t-incienso h2{font-size:21px}
+  .pad button{min-width:48px}
+  .pad button.act,.pad button.jump{padding:6px 9px;font-size:14px}
+}
+/* tablets y pantallas bajas: el juego se encoge para que los botones se vean sin desplazarse */
+@media(min-width:601px){.game{width:min(100%,calc((100vh - 300px)*1.7778));margin-left:auto;margin-right:auto}}
+@media(min-width:601px) and (max-width:700px){.game{width:min(100%,calc((100vh - 300px)*1.3333))}}
+/* móvil en horizontal: todo cabe en la altura de la pantalla */
+@media(orientation:landscape) and (max-height:520px){
+  main{padding-top:56px!important;padding-bottom:12px}
+  #music{min-height:38px;padding:6px 12px}
+  .head{margin-bottom:8px}.head p{display:none}
+  h1{font-size:34px}h2{font-size:24px}
+  .game{aspect-ratio:16/9;height:calc(100vh - 172px);height:calc(100svh - 172px);width:auto;max-width:100%;max-height:none;min-height:0;margin:0 auto}
+  .pad{margin-top:8px;flex-wrap:nowrap}.pad .forms{order:0;width:auto}.pad button{min-height:44px}
+  .quiz{padding:14px 16px}.q{font-size:17px;margin-bottom:10px}.opts{gap:6px}.opts button{min-height:40px;padding:8px 14px}.dots{margin-bottom:6px}.qmsg{margin-top:8px}
+  .mem{max-width:min(760px,calc((100vh - 160px)*1.85))}
+  .tent{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .scene{aspect-ratio:auto;height:calc(100vh - 150px)}
+  .kings{max-width:calc((100vh - 90px)*9/4.4)}
+  .card{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.msg{text-align:left}
+  .veil{align-items:start;overflow:auto}.poster{padding:20px 24px}.wanted{width:110px}.poster p{margin-bottom:14px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
 </style>
 </head>
