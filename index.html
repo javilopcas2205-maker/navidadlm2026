@@ -348,13 +348,16 @@ const drawHub=()=>{
   const n=main.filter(k=>done.has(k)).length;
   $('finish').innerHTML=n===3?`<button class="pri" id="give">Devolver los regalos a los Reyes</button>`:`<p class="small">${n} de 3 regalos recuperados</p>`;
 };
+let hubT=0;
 const show=id=>{
+  // cualquier cambio de pantalla anula el "volver al menú" pendiente de una prueba ganada
+  clearTimeout(hubT);
   for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);
   window.scrollTo(0,0);
   if(id!=='t-incienso')stopGame();
 };
 const goHub=()=>{drawHub();show('hub')};
-const win=k=>{done.add(k);voice({oro:'julia-oro',incienso:'alvaro-incienso',mirra:'julia-mirra'}[k]);setTimeout(goHub,3600)};
+const win=k=>{done.add(k);voice({oro:'julia-oro',incienso:'alvaro-incienso',mirra:'julia-mirra'}[k]);clearTimeout(hubT);hubT=setTimeout(goHub,3600)};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.back!==undefined)goHub();
